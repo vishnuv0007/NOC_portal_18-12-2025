@@ -1,0 +1,117 @@
+{% extends "wifi_admin/base_wifi_admin.html" %}
+
+{% block title %}Add VYOS | Managed BSNL WiFi{% endblock %}
+
+{% block content %}
+
+<style>
+    .form-container {
+        max-width: 50rem;
+        background: #ffffff;
+        padding: 2rem;
+        margin: 2rem auto;
+        border-radius: 0.6rem;
+        box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.1);
+    }
+
+    .table-container {
+        max-width: 50rem;
+        margin: 2rem auto;
+        background: #ffffff;
+        padding: 1.5rem;
+        border-radius: 0.6rem;
+        box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+
+    table th, table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 0.0625rem solid #e0e0e0;
+        text-align: left;
+        font-size: 0.95rem;
+    }
+
+    table th {
+        background: #2c3e50;
+        color: white;
+    }
+
+    table tr:hover {
+        background-color: #f2f4f7;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 1rem;
+        font-size: 1rem;
+        color: #555;
+    }
+
+    .submit-btn {
+        background-color: #2980b9;
+        color: white;
+        padding: 0.9rem 1.8rem;
+        font-size: 1rem;
+        border: none;
+        border-radius: 0.4rem;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+        background-color: #1f6390;
+    }
+</style>
+
+<div class="form-container">
+    <h2>Add VYOS Router</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <h2>Existing VYOS Devices</h2>
+
+    {% if all_vyos %}
+    <table>
+        <thead>
+            <tr>
+                <th>VYOS Name</th>
+                <th>BA</th>
+                <th>Circle</th>
+                <th>Vyos instance id</th>
+                <th>SVLAN</th>
+                <th>LAN Interface</th>
+                <th>IP Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for vy in all_vyos %}
+            <tr>
+                <td>{{ vy.vyos_name }}</td>
+                <td>{{ vy.ba.ba_code }}</td>
+                <td>{{ vy.circle.circle_code }}</td>
+                <td>{{ vy.instance_id }}</td>
+                <td>{{ vy.svlan }}</td>
+                <td>{{ vy.lan_interface }}</td>
+                <td>{{ vy.ip_address }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="no-data">No VYOS routers added yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

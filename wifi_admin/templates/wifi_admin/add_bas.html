@@ -1,0 +1,108 @@
+{% extends "wifi_admin/base_wifi_admin.html" %}
+
+{% block title %}Add BAs | Managed BSNL WiFi{% endblock %}
+
+{% block content %}
+
+<style>
+    .form-container {
+        max-width: 50rem;
+        background: #ffffff;
+        padding: 2rem;
+        margin: 2rem auto;
+        border-radius: 0.6rem;
+        box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.1);
+    }
+
+    .table-container {
+        max-width: 50rem;
+        margin: 2rem auto;
+        background: #ffffff;
+        padding: 1.5rem;
+        border-radius: 0.6rem;
+        box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+
+    table th, table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 0.0625rem solid #e0e0e0;
+        text-align: left;
+        font-size: 0.95rem;
+    }
+
+    table th {
+        background: #2c3e50;
+        color: white;
+    }
+
+    table tr:hover {
+        background-color: #f2f4f7;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 1rem;
+        font-size: 1rem;
+        color: #555;
+    }
+
+    .submit-btn {
+        background-color: #2980b9;
+        color: white;
+        padding: 0.9rem 1.8rem;
+        font-size: 1rem;
+        border: none;
+        border-radius: 0.4rem;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+        background-color: #1f6390;
+    }
+</style>
+
+<div class="form-container">
+    <h2>Add BAs</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <h2>Existing BAs</h2>
+
+    {% if all_BAs %}
+    <table>
+        <thead>
+            <tr>
+                <th>BA Name</th>
+                <th>BA Code</th>
+                <th>Circle</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ba in all_BAs %}
+            <tr>
+                <td>{{ ba.ba_name }}</td>
+                <td>{{ ba.ba_code }}</td>
+                <td>{{ ba.circle.circle_code }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p class="no-data">No BAs added yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

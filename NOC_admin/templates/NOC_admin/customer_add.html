@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Add Customer</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" style="padding:0.5rem 1rem; font-size:1rem;">
+        Save Customer
+    </button>
+</form>
+
+<hr>
+
+<h2>Existing Customers</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Customer Name</th>
+        <th>No. of Users</th>
+    </tr>
+
+    {% for cust in customer_list %}
+    <tr>
+        <td>{{ cust.customer_name }}</td>
+        <td>{{ cust.no_of_users }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

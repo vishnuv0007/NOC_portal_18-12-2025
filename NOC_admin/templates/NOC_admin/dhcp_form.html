@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 style="font-size:1.6rem; margin-bottom:1rem;">Create DHCP</h2>
+
+{% if messages %}
+  <ul>
+    {% for msg in messages %}
+      <li>{{ msg }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Create</button>
+</form>
+
+<script>
+// Ensure JS runs only after full DOM load
+document.addEventListener("DOMContentLoaded", function () {
+
+    let custDropdown = document.getElementById("id_cust");
+    let ifaceField = document.getElementById("id_interface_address");
+    let userField = document.getElementById("id_no_of_users");
+
+    custDropdown.addEventListener("change", function () {
+
+        let custId = this.value;
+        if (!custId) return;
+
+        fetch(`/vyos/ajax/get_customer_details/?cust_id=${custId}`)
+            .then(res => res.json())
+            .then(data => {
+                console.log("AJAX Response:", data);
+
+                // Fill fields
+                ifaceField.value = data.interface_address;
+                userField.value = data.no_of_users;
+            })
+            .catch(err => console.error("AJAX ERROR:", err));
+    });
+
+});
+</script>
+
+
+<h3 style="margin-top:2rem; font-size:1.4rem;">QinQ and DHCP Configurations</h3>
+
+<table border="1" cellpadding="8" style="font-size:1rem;">
+    <tr>
+        <th>Customer</th>
+        <th>Vyos</th>
+        <th>SVLAN</th>
+        <th>CVLAN</th>
+        <th>Users</th>
+        <th>LAN Interface</th>
+        <th>IP</th>
+        <th>Created At</th>
+        <th>Pool</th>
+        <th>Lease</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for row,b in combined %}
+    <tr>
+        <td>{{ row.customer }}</td>
+        <td>{{ row.vyos }}</td>
+        <td>{{ row.svlan }}</td>
+        <td>{{ row.cvlan }}</td>
+        <td>{{ row.no_of_users }}</td>
+        <td>{{ row.lan_interface }}</td>
+        <td>{{ row.ip_address }}</td>
+        <td>{{ row.created_at }}</td>
+        <td>{{ b.dhcp_pool_start }} - {{ b.dhcp_pool_end }} </td>
+        <td>{{ b.lease_time }}</td>
+        <td>
+            <a href="{% url 'delete_qinq' row.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+
+{% endblock %}

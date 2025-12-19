@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Create QinQ</h2>
+
+<form method="post" id="qinqForm">
+    {% csrf_token %}
+
+    <!-- Customer Selector -->
+    <label>Select Customer:</label><br>
+    <select id="customer_select" name="customer" onchange="loadCustomerInfo()" required>
+        <option value="">-- Select Customer --</option>
+        {% for c in customer_list %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Select Vyos:</label><br>
+    <select id="vyos_select" name="vyos" onchange="loadvyosInfo()" required>
+        <option value="">-- Select Vyos --</option>
+        {% for c in vyos_list %}
+            <option value="{{ c.instance_id }}">{{ c.name }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <!-- Auto-filled fields (read only) -->
+    <label>No. of Users</label>
+    <input type="number" id="id_no_of_users" name="no_of_users" readonly><br><br>
+
+    <label>SVLAN</label>
+    <input type="number" id="id_svlan" name="svlan" readonly><br><br>
+
+    <label>CVLAN</label>
+    <select id="id_cvlan" name="cvlan" required>
+        <option value="">-- Select CVLAN --</option>
+    </select><br><br>
+
+
+    <label>LAN Interface</label>
+    <input type="text" id="id_lan_interface" name="lan_interface" readonly><br><br>
+
+    <!-- Django Form (lease_time only) -->
+    {{ form.as_p }}
+
+    <button type="submit">Apply Configuration</button>
+</form>
+
+<hr>
+
+<h2>Existing QinQ</h2>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>Customer</th>
+        <th>SVLAN</th>
+        <th>CVLAN</th>
+        <th>No of users</th>
+        <th>Interface</th>
+        <th>Ntw address</th>
+        <th>IP</th>
+        <th>Pool</th>
+        <th>Lease Time</th>
+        <th>Created at</th>
+        <th>Action</th>
+    </tr>
+
+    {% for q in qinq_list %}
+    <tr>
+        <td>{{ q.customer_name }}</td>
+        <td>{{ q.svlan }}</td>
+        <td>{{ q.cvlan }}</td>
+        <td>{{ q.no_of_users }}</td>
+        <td>{{ q.lan_interface }}</td>
+        <td>{{ q.ntw_address }}</td>
+        <td>{{ q.ip_address }}</td>
+        <td>{{ q.dhcp_pool_start }} – {{ q.dhcp_pool_end }}</td>
+        <td>{{ q.lease_time }}</td>
+        <td>{{ q.created_at }}</td>
+        <td>
+            <a href="{% url 'delete_qinq' q.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+<script>
+function loadCustomerInfo() {
+    let cid = document.getElementById("customer_select").value;
+    if (!cid) return;
+
+    fetch(`/vyos/ajax/get_customer_users/?customer_id=` + cid)
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById("id_no_of_users").value = data.no_of_users;
+    });
+}
+</script>
+
+<script>
+function loadvyosInfo() {
+    let vid = document.getElementById("vyos_select").value;
+    if (!vid) return;
+
+    fetch(`/vyos/ajax/get_vyos_details/?vyos_id=` + vid)
+    .then(r => r.json())
+    .then(data => {
+
+        // SVLAN
+        document.getElementById("id_svlan").value = data.svlan;
+
+        // LAN interface
+        document.getElementById("id_lan_interface").value = data.lan_interface;
+
+        // CVLAN dropdown
+        let cvlanSelect = document.getElementById("id_cvlan");
+        cvlanSelect.innerHTML = '<option value="">-- Select CVLAN --</option>';
+
+        data.available_cvlans.forEach(v => {
+            let opt = document.createElement("option");
+            opt.value = v;
+            opt.text = v;
+            cvlanSelect.appendChild(opt);
+        });
+    });
+}
+</script>
+
+
+
+{% endblock %}

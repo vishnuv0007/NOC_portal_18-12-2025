@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Managed BSNL WiFi{% endblock %}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            font-size: 1rem;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1.25rem 2.5rem; /* 20px 40px */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title-text {
+            font-size: 2rem;    /* 32px */
+            font-weight: bold;
+            letter-spacing: 0.06rem;
+        }
+
+        .roles-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .roles-button {
+            background-color: #34495e;
+            color: white;
+            padding: 0.75rem 1.25rem; /* 12px 20px */
+            border: none;
+            border-radius: 0.4rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s ease-in-out;
+        }
+
+        .roles-button:hover {
+            background-color: #3d566e;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 12rem; /* 180px */
+            box-shadow: 0 0.25rem 0.6rem rgba(0, 0, 0, 0.15);
+            border-radius: 0.4rem;
+
+            top: 100%;   /* touches the button */
+            margin-top: 0;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #2c3e50;
+            text-decoration: none;
+            transition: background 0.2s;
+            border-radius: 0.4rem;
+            font-size: 1rem;
+        }
+
+        .dropdown a:hover {
+            background-color: #ecf0f1;
+        }
+
+        .roles-wrapper:hover .dropdown {
+            display: block;
+        }
+
+        main {
+            padding: 2.5rem; /* 40px */
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="title-text">MANAGED BSNL WIFI</div>
+
+    <div class="roles-wrapper">
+        <button class="roles-button">Your Roles ▾</button>
+        <div class="dropdown">
+            <a href="{% url 'wifi_circle_add' %}">Add Circles</a>
+            <a href="{% url 'wifi_ba_add' %}">Add BAs</a>
+            <a href="{% url 'wifi_vyos_add' %}">Add VYOS</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+</body>
+</html>

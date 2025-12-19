@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Managed WiFi</title>
+
+    <style>
+        :root {
+            --header-bg: #2c3e50;
+            --sidebar-bg: #ecf0f1;
+            --sidebar-hover: #bdc3c7;
+            --sidebar-hover2: #95a5a6;
+            --text-color: #333;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: 1rem;
+        }
+
+        /* Top Header */
+        .header {
+            background: var(--header-bg);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Layout container */
+        .container {
+            display: flex;
+            height: calc(100vh - 5rem);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 18rem;
+            background: var(--sidebar-bg);
+            padding: 1.5rem;
+            border-right: 0.1rem solid #bdc3c7;
+        }
+
+        .sidebar h3 {
+            margin-top: 0;
+            font-size: 1.3rem;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 0.8rem 1rem;
+            margin-top: 1rem;
+            background: var(--sidebar-hover);
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .sidebar a:hover {
+            background: var(--sidebar-hover2);
+        }
+
+        /* Page content */
+        .content {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        /* Messages */
+        .msg {
+            padding: 0.8rem;
+            background: #d9edf7;
+            border-left: 0.4rem solid #31708f;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        Managed WiFi (NOC Admin page)
+    </div>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h3>Your Roles</h3>
+            <a href="{% url 'create_qinq' %}">Create QinQ</a>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="content">
+            {% if messages %}
+                {% for m in messages %}
+                    <div class="msg">{{ m }}</div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+
+</body>
+</html>
